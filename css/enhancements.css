@@ -1,0 +1,659 @@
+/* ============================================
+   UI ENHANCEMENTS — Premium Visual Upgrade
+   ============================================ */
+
+/* ---------- LIGHT THEME ---------- */
+[data-theme="light"] {
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #e8eaef;
+  --bg-tertiary: #dcdfe5;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --neon-cyan: #0088aa;
+  --neon-blue: #0055cc;
+  --neon-purple: #6d3fc0;
+  --neon-pink: #cc0055;
+  --neon-green: #00885a;
+  --neon-orange: #cc5500;
+  --neon-gold: #b8960f;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 100, 150, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --text-primary: #1a1a2e;
+  --text-secondary: #555577;
+  --text-muted: #8888aa;
+  --text-accent: #0077aa;
+  --gradient-primary: linear-gradient(135deg, #0088aa 0%, #0055cc 50%, #6d3fc0 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(0, 136, 170, 0.15) 0%, rgba(0, 85, 204, 0.15) 100%);
+}
+
+[data-theme="light"] body {
+  background: #f0f2f5;
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 136, 170, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(109, 63, 192, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(0, 85, 204, 0.04) 0%, transparent 50%);
+}
+
+[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-bottom-color: rgba(0, 100, 150, 0.1) !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .leaflet-container {
+  background: #d8dce3 !important;
+}
+
+[data-theme="light"] .floating-panel {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(0, 100, 150, 0.12) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .status-bar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 100, 150, 0.12) !important;
+  color: #444;
+}
+
+[data-theme="light"] .modal {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 100, 150, 0.15) !important;
+}
+
+[data-theme="light"] .form-input {
+  background: rgba(240, 242, 245, 0.9) !important;
+  border-color: rgba(0, 100, 150, 0.15) !important;
+  color: #1a1a2e;
+}
+
+[data-theme="light"] .form-input::placeholder { color: #999; }
+
+[data-theme="light"] .booking-panel {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.99), rgba(240, 242, 245, 0.99)) !important;
+  border-left-color: rgba(0, 100, 150, 0.1) !important;
+}
+
+[data-theme="light"] .page-overlay {
+  background: rgba(240, 242, 245, 0.97) !important;
+}
+
+[data-theme="light"] .booking-card,
+[data-theme="light"] .flight-card {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(0, 100, 150, 0.1) !important;
+}
+
+[data-theme="light"] .toast {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 100, 150, 0.1) !important;
+}
+
+[data-theme="light"] .loading-overlay {
+  background: rgba(240, 242, 245, 0.95) !important;
+}
+
+[data-theme="light"] .loading-text { color: #0077aa; }
+
+[data-theme="light"] .ambient-orb { opacity: 0.05; }
+[data-theme="light"] #grid-overlay { opacity: 0.15; }
+[data-theme="light"] #vignette { background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.08) 100%); }
+[data-theme="light"] .corner-deco { opacity: 0.1; }
+
+[data-theme="light"] .airport-marker-dot {
+  box-shadow: 0 0 10px rgba(0, 136, 170, 0.5) !important;
+}
+
+[data-theme="light"] .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #0077aa !important;
+  border-color: rgba(0, 100, 150, 0.1) !important;
+}
+
+[data-theme="light"] .btn-secondary {
+  color: #0077aa;
+  border-color: rgba(0, 100, 150, 0.2);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background: rgba(0, 136, 170, 0.08);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 100, 150, 0.25);
+}
+
+[data-theme="light"] .navbar-brand span {
+  background: linear-gradient(90deg, #1a1a2e, #0077aa, #1a1a2e) !important;
+  background-size: 200% 100%;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme="light"] .seat.available {
+  background: rgba(0, 136, 170, 0.08);
+  color: rgba(0, 120, 170, 0.7);
+  border-color: rgba(0, 136, 170, 0.2);
+}
+
+[data-theme="light"] #seat-summary-sticky {
+  background: rgba(248, 250, 252, 0.98);
+}
+
+[data-theme="light"] .navbar::after {
+  background: linear-gradient(90deg, transparent, rgba(0, 136, 170, 0.3), rgba(109, 63, 192, 0.3), transparent);
+}
+
+[data-theme="light"] .stat-item,
+[data-theme="light"] .booking-card-detail {
+  background: rgba(0, 100, 150, 0.04);
+}
+
+/* ---------- Theme Toggle Button ---------- */
+#theme-toggle-btn {
+  font-size: 1rem;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+#theme-toggle-btn:hover {
+  transform: rotate(30deg);
+}
+
+/* ---------- Delete Booking Button ---------- */
+.btn-delete-booking {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  color: #ff4466;
+  border: 1px solid rgba(255, 68, 102, 0.3);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 12px;
+}
+
+.btn-delete-booking:hover {
+  background: rgba(255, 68, 102, 0.1);
+  border-color: rgba(255, 68, 102, 0.5);
+  box-shadow: 0 0 20px rgba(255, 68, 102, 0.1);
+}
+
+[data-theme="light"] .btn-delete-booking {
+  color: #cc0044;
+  border-color: rgba(204, 0, 68, 0.25);
+}
+
+[data-theme="light"] .btn-delete-booking:hover {
+  background: rgba(204, 0, 68, 0.06);
+}
+
+/* ---------- Animated Background Particles ---------- */
+#particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- Animated Ambient Orbs ---------- */
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.ambient-orb:nth-child(1) {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #00f0ff, transparent 70%);
+  top: -100px; left: -100px;
+  animation-duration: 25s;
+}
+.ambient-orb:nth-child(2) {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+  bottom: -50px; right: -50px;
+  animation-duration: 30s;
+  animation-delay: -10s;
+}
+.ambient-orb:nth-child(3) {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #0066ff, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-duration: 22s;
+  animation-delay: -5s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(40px, 30px) scale(1.05); }
+}
+
+/* ---------- Enhanced Navbar ---------- */
+.navbar {
+  background: rgba(8, 8, 18, 0.75) !important;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.08) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(0, 240, 255, 0.05) inset !important;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.4), rgba(139,92,246,0.4), transparent);
+  animation: navGlow 4s ease-in-out infinite;
+}
+
+@keyframes navGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.navbar-brand .logo-icon {
+  background: linear-gradient(135deg, #00f0ff 0%, #0066ff 40%, #8b5cf6 100%) !important;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.4), 0 0 50px rgba(0, 240, 255, 0.15) !important;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-brand .logo-icon::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  animation: logoShine 3s ease-in-out infinite;
+}
+
+@keyframes logoShine {
+  0%, 100% { transform: translateX(-100%) rotate(0deg); }
+  50% { transform: translateX(100%) rotate(0deg); }
+}
+
+.navbar-brand span {
+  background: linear-gradient(90deg, #e8e8f0, #00f0ff, #e8e8f0);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: brandShimmer 6s ease-in-out infinite;
+}
+
+@keyframes brandShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 200% 50%; }
+}
+
+/* ---------- PIA-Style Green Logo ---------- */
+.logo-icon.pia-logo {
+  background: linear-gradient(135deg, #006b3f 0%, #00a86b 40%, #008c55 100%) !important;
+  box-shadow: 0 0 20px rgba(0, 168, 107, 0.4), 0 0 50px rgba(0, 168, 107, 0.15) !important;
+  border: 1px solid rgba(0, 168, 107, 0.3);
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.logo-icon.pia-logo::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 40%, rgba(255, 215, 0, 0.2) 50%, transparent 60%);
+  animation: logoShine 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 168, 107, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 168, 107, 0.5), 0 0 60px rgba(0, 168, 107, 0.2); }
+}
+
+.navbar-brand .brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  background: linear-gradient(90deg, #e8e8f0, #00c878, #e8e8f0) !important;
+  background-size: 200% 100%;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  animation: brandShimmer 6s ease-in-out infinite;
+}
+
+[data-theme="light"] .logo-icon.pia-logo {
+  box-shadow: 0 0 15px rgba(0, 168, 107, 0.3), 0 0 30px rgba(0, 168, 107, 0.1) !important;
+}
+
+[data-theme="light"] .navbar-brand .brand-text {
+  background: linear-gradient(90deg, #1a1a2e, #006b3f, #1a1a2e) !important;
+  background-size: 200% 100%;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* ---------- Enhanced Floating Panels ---------- */
+.floating-panel {
+  background: rgba(8, 8, 20, 0.8) !important;
+  border: 1px solid rgba(0, 240, 255, 0.12) !important;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 80px rgba(0, 240, 255, 0.03), inset 0 1px 0 rgba(255,255,255,0.03) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.5), transparent);
+}
+
+/* Scan line effect */
+.search-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.6), transparent);
+  animation: scanLine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanLine {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ---------- Enhanced Status Bar ---------- */
+.status-bar {
+  background: rgba(8, 8, 18, 0.85) !important;
+  border: 1px solid rgba(0, 240, 255, 0.1) !important;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 60px rgba(0, 240, 255, 0.04) !important;
+}
+
+.status-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.15), rgba(139,92,246,0.15), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- Enhanced Loading Screen ---------- */
+.loading-overlay {
+  background: radial-gradient(ellipse at center, rgba(10, 10, 25, 0.95) 0%, rgba(5, 5, 12, 0.98) 100%) !important;
+}
+
+.loading-overlay .spinner {
+  width: 60px !important;
+  height: 60px !important;
+  border: 3px solid rgba(0, 240, 255, 0.08) !important;
+  border-top-color: #00f0ff !important;
+  border-right-color: #8b5cf6 !important;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(139, 92, 246, 0.1);
+}
+
+.loading-text {
+  font-size: 1rem !important;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+/* ---------- Enhanced Auth Modal ---------- */
+.modal {
+  background: rgba(8, 8, 20, 0.9) !important;
+  border: 1px solid rgba(0, 240, 255, 0.15) !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 120px rgba(0, 240, 255, 0.06) !important;
+  position: relative;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f0ff, #8b5cf6, transparent);
+  border-radius: 2px;
+}
+
+/* ---------- Enhanced Form Inputs ---------- */
+.form-input {
+  background: rgba(5, 5, 15, 0.8) !important;
+  border: 1px solid rgba(0, 240, 255, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.form-input:focus {
+  border-color: rgba(0, 240, 255, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.08), 0 0 30px rgba(0, 240, 255, 0.08) !important;
+  background: rgba(5, 5, 20, 0.9) !important;
+}
+
+/* ---------- Enhanced Buttons ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, #00d4ff 0%, #0066ff 50%, #7c3aed 100%) !important;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 30px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.15) !important;
+  transform: translateY(-2px) !important;
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) !important;
+}
+
+/* ---------- Enhanced Flight Cards ---------- */
+.flight-card {
+  background: rgba(8, 8, 20, 0.6) !important;
+  border: 1px solid rgba(0, 240, 255, 0.08) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.flight-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #00f0ff, #0066ff, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.flight-card:hover::before {
+  opacity: 1;
+}
+
+.flight-card:hover {
+  background: rgba(0, 240, 255, 0.04) !important;
+  border-color: rgba(0, 240, 255, 0.2) !important;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.08);
+}
+
+/* ---------- Enhanced Booking Panel ---------- */
+.booking-panel {
+  background: linear-gradient(180deg, rgba(10, 10, 22, 0.98) 0%, rgba(8, 8, 18, 0.99) 100%) !important;
+  border-left: 1px solid rgba(0, 240, 255, 0.08) !important;
+  box-shadow: -10px 0 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---------- Enhanced Booking Cards ---------- */
+.booking-card {
+  background: rgba(10, 10, 25, 0.7) !important;
+  border: 1px solid rgba(0, 240, 255, 0.1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.3), transparent);
+}
+
+.booking-card:hover {
+  border-color: rgba(0, 240, 255, 0.25) !important;
+  box-shadow: 0 8px 40px rgba(0, 240, 255, 0.08), inset 0 0 30px rgba(0, 240, 255, 0.02) !important;
+  transform: translateY(-2px);
+}
+
+/* ---------- Enhanced Toast ---------- */
+.toast {
+  background: rgba(8, 8, 20, 0.9) !important;
+  border: 1px solid rgba(0, 240, 255, 0.12) !important;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 240, 255, 0.04) !important;
+}
+
+/* ---------- Grid Overlay Effect ---------- */
+#grid-overlay {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(0,240,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ---------- Vignette Effect ---------- */
+#vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Corner Decorations ---------- */
+.corner-deco {
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.2;
+}
+
+.corner-deco.top-left {
+  top: 64px;
+  left: 0;
+  border-top: 2px solid rgba(0, 240, 255, 0.4);
+  border-left: 2px solid rgba(0, 240, 255, 0.4);
+}
+
+.corner-deco.top-right {
+  top: 64px;
+  right: 0;
+  border-top: 2px solid rgba(0, 240, 255, 0.4);
+  border-right: 2px solid rgba(0, 240, 255, 0.4);
+}
+
+.corner-deco.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+  border-left: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.corner-deco.bottom-right {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+  border-right: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+/* ---------- Airport Marker Upgrades ---------- */
+.airport-marker-dot {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5), 0 0 30px rgba(0, 240, 255, 0.2) !important;
+}
+
+.airport-marker.hub .airport-marker-dot {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.7), 0 0 50px rgba(0, 240, 255, 0.3) !important;
+}
+
+/* ---------- Plane Icon Enhancement ---------- */
+.plane-icon {
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.8)) drop-shadow(0 0 15px rgba(0, 240, 255, 0.4)) !important;
+  color: #e0f8ff;
+}
+
+/* ---------- Smooth page transitions ---------- */
+.page-overlay {
+  background: rgba(5, 5, 12, 0.97) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* ---------- Seat enhancements ---------- */
+.seat.available:hover {
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.5), 0 0 30px rgba(0, 240, 255, 0.2) !important;
+}
+
+.seat.selected {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.7), 0 0 40px rgba(0, 255, 136, 0.3), inset 0 0 8px rgba(0, 255, 136, 0.3) !important;
+}

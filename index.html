@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="MmHhE Airline Reservation System — Experience the future of flight with our interactive geospatial booking system. Explore destinations on our 3D world map and book your next voyage.">
+  <title>MmHhE | Airline Reservation System</title>
+
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Our Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/enhancements.css">
+</head>
+
+<body>
+
+  <!-- Ambient Visual Layers -->
+  <div class="ambient-orb"></div>
+  <div class="ambient-orb"></div>
+  <div class="ambient-orb"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div id="grid-overlay"></div>
+  <div id="vignette"></div>
+  <div class="corner-deco top-left"></div>
+  <div class="corner-deco top-right"></div>
+  <div class="corner-deco bottom-left"></div>
+  <div class="corner-deco bottom-right"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-overlay" id="loading-screen">
+    <div class="spinner"></div>
+    <div class="loading-text">INITIALIZING MmHhE AIRLINE SYSTEMS</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-brand" id="navbar-brand">
+      <div class="logo-icon pia-logo">✈</div>
+      <span class="brand-text">Air We Fly</span>
+    </div>
+    <ul class="navbar-nav" id="navbar-nav">
+      <li><a href="#" class="active" data-page="dashboard" id="nav-dashboard">Dashboard</a></li>
+      <li><a href="#" data-page="bookings" id="nav-bookings">My Bookings</a></li>
+      <li><a href="#" data-page="tracking" id="nav-tracking">Live Tracking</a></li>
+    </ul>
+    <div class="navbar-actions" id="navbar-actions">
+      <button class="btn btn-secondary btn-sm" id="theme-toggle-btn" onclick="toggleTheme()"
+        title="Toggle Light/Dark Mode">
+        ☀
+      </button>
+      <button class="btn btn-secondary btn-sm" id="auth-btn" onclick="toggleAuthModal()">
+        ✧ Sign In
+      </button>
+    </div>
+  </nav>
+
+  <!-- Map Container -->
+  <div id="map-container">
+    <div id="map"></div>
+  </div>
+
+  <!-- Search Panel (Top Left) -->
+  <div class="floating-panel search-panel" id="search-panel">
+    <h3 style="margin-bottom: 4px; color: var(--neon-cyan); font-size: 0.9rem;">
+      ✦ SELECT ORIGIN
+    </h3>
+    <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 16px;">
+      Click any airport on the map or search below
+    </p>
+    <div class="form-group">
+      <input type="text" class="form-input" id="airport-search" placeholder="Search airports... (e.g. Singapore, LHR)"
+        autocomplete="off">
+      <div id="search-results" style="margin-top: 8px; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <!-- Selected Origin Info -->
+    <div id="origin-info" style="display: none;">
+      <div
+        style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 12px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 8px;">
+        <div>
+          <div style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;" id="origin-code"></div>
+          <div style="font-size: 0.7rem; color: var(--text-secondary);" id="origin-name"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="clearOrigin()" id="clear-origin-btn">✕ Clear</button>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.75rem; color: var(--text-secondary);">
+        <span id="routes-count">0</span> destinations available
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel (Top Right) — Flight Routes from selected origin -->
+  <div class="floating-panel info-panel" id="info-panel" style="display: none;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+      <h3 style="color: var(--neon-cyan); font-size: 0.85rem;">
+        ✈ AVAILABLE ROUTES
+      </h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeInfoPanel()" id="close-info-btn"
+        style="padding: 4px 8px; font-size: 0.7rem;">✕</button>
+    </div>
+    <div id="flight-list"></div>
+  </div>
+
+  <!-- Booking Panel (Slides from right) -->
+  <div class="booking-panel" id="booking-panel">
+    <div class="booking-panel-header">
+      <h2 style="font-size: 1.1rem;">Book Flight</h2>
+      <button class="booking-panel-close" onclick="closeBookingPanel()" id="close-booking-btn">✕</button>
+    </div>
+    <div id="booking-content"></div>
+    <div id="seat-summary-sticky" style="display: none;"></div>
+  </div>
+
+  <!-- My Bookings Page Overlay -->
+  <div class="page-overlay" id="bookings-overlay">
+    <div class="page-overlay-header">
+      <h2 style="font-size: 1.3rem;">✦ MY BOOKINGS</h2>
+      <button class="page-overlay-close" onclick="closeBookingsPage()" id="close-bookings-btn">✕</button>
+    </div>
+    <div class="bookings-list" id="bookings-list"></div>
+  </div>
+
+
+  <!-- Status Bar (Bottom) -->
+  <div class="status-bar" id="status-bar">
+    <div class="status-item">
+      <div class="status-dot online"></div>
+      <span>System Online</span>
+    </div>
+    <div class="status-item">
+      <span id="airport-count">0</span> Airports
+    </div>
+    <div class="status-item">
+      <span id="flight-count">0</span> Active Flights
+    </div>
+    <div class="status-item">
+      <span id="clock" style="font-family: var(--font-mono);">00:00:00</span> UTC
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal" style="position: relative;">
+      <button class="modal-close" onclick="toggleAuthModal()" id="auth-modal-close">✕</button>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <h2 class="modal-title">WELCOME BACK</h2>
+        <p class="modal-subtitle">Sign in to your MmHhE Airline account</p>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="login-email" placeholder="nova@skyreserve.air">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="login-password" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;" onclick="handleLogin()"
+          id="login-submit-btn">
+          ✦ Sign In
+        </button>
+        <div class="auth-toggle">
+          Don't have an account? <a onclick="showRegister()" id="show-register-link">Create one</a>
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" style="display: none;">
+        <h2 class="modal-title">JOIN THE FLEET</h2>
+        <p class="modal-subtitle">Create your MmHhE Aviation account</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" id="reg-firstname" placeholder="Nova">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" id="reg-lastname" placeholder="Skywalker">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="nova@mmhhe.air">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="reg-password" placeholder="Min 6 characters">
+        </div>
+        <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;" onclick="handleRegister()"
+          id="register-submit-btn">
+          ✦ Create Account
+        </button>
+        <div class="auth-toggle">
+          Already have an account? <a onclick="showLogin()" id="show-login-link">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Particles Script -->
+  <script src="/js/particles.js"></script>
+  <!-- Main Application Script -->
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
